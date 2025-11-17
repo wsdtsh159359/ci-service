@@ -1,0 +1,162 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: custom-script-task-demo
+  namespace: custom-script-pipelines
+spec:
+  description: 这是一个自定义脚本task任务
+  params:
+    - name: runId
+      description: "devops流水线运行ID"
+    - name: taskId
+      description: "devops流水线任务ID"
+    - name: productCode
+      description: "产品编码"
+    - name: scmUrl
+      description: ""
+    - name: branch
+      description: "分支"
+    - name : productNum
+    - name: appName
+    - name: buildPath
+    - name: buildNum
+    - name: dockerFileName
+    - name: updateArtifactsUrl
+    - name: updateProcessUrl
+  workspaces:
+    - name: dockerconfig
+      mountPath: /kaniko/.docker
+  steps:
+  - name: clone
+    image: 172.17.54.12:1180/tekton/git-init:v0.26.0
+    workingDir: /workspace/$(params.appName)
+    script: |
+      #!/bin/sh
+      echo "172.17.201.39  gitlab.kingdee.com">>/etc/hosts
+      git config --global --unset http.proxy
+      set -eu -o pipefail
+      CHECKOUT_DIR="./"
+      /ko-app/git-init \
+            -url "$(params.scmUrl)" \
+            -revision "$(params.branch)" \
+            -path "$CHECKOUT_DIR" \
+            -sslVerify="false"
+      commitId=`git rev-parse HEAD`
+      email=`git log --pretty=format:"%ce" -n1`
+      echo "${commitId}">../commitId.txt
+      echo "${email}">../email.txt
+  - name: pull-script
+    image: 172.17.54.12:1180/open-source/alpine/git:v2.24.3
+    workingDir: /workspace
+    script: |
+      #!/usr/bin/env ash
+      set -xe
+      ls -a
+      mkdir - p script
+      cd ./script&&git clone http://gitlab.kingdee.com/cicd/tekton.git -b release-gw
+      scriptCommitId=`cd ./tekton&&git rev-parse HEAD`
+      pwd
+      echo "${scriptCommitId}">../scriptCommitId.txt
+  - name: update-build-process-info
+    image: 172.17.54.12:1180/tekton/python:2022080201
+    workingDir: /workspace
+    script: |
+      #!/bin/sh
+      ls -a
+      set -xe
+      commitId=`cat commitId.txt`
+      echo "当前代码提交ID：${commitId}"
+      scriptCommitId=`cat scriptCommitId.txt`
+      echo "当前脚本提交ID:${scriptCommitId}"
+      python3 ./script/tekton/cosmic/common/updateBuildProcessInfo.py $(params.runId) $(params.taskId) "2" $(params.buildNum) "null" "null" "null" "$commitId" "null" "devopsPipeline" $(params.updateProcessUrl)
+  - name: app-build
+    image: 172.17.54.12:1180/kingdee/maven:3.8.3
+    workingDir: /workspace/$(params.appName)
+    script: |
+        #!/usr/bin/env bash
+        set -xe
+        echo "test:" 
+        echo $(params.appName)
+        cat $commitId
+        echo "开始执行构建"
+        ls
+        cd $(params.buildPath)&&mvn clean install -Dmaven.test.skip=true
+  - name: create-resource-zip
+    image: 172.17.54.12:1180/devops/build:sunJdk1.8
+    workingDir: /workspace/$(params.appName)
+    script: |
+      #!/usr/bin/env bash 
+      set -xe
+      mkdir -p /workspace/sonarCode||true
+      cd $(params.buildPath)&&zip -rq resource.zip *&&mv resource.zip /workspace/sonarCode/
+  - name: upload-resource-zip
+    image: 172.17.54.12:1180/devops/jfrog-cli:20241220
+    workingDir: /workspace/$(params.appName)
+    script: |
+      #!/bin/sh
+      set -e
+      if [  -e "/workspace/sonarCode/resource.zip" ]; then
+           /usr/local/jfrog rt u "/workspace/sonarCode/resource.zip" "custom-resource-repo/$(params.appName)/$(params.branch)/" --server-id="source"
+      fi
+  - name: build-docker-image
+    workingDir: /workspace/$(params.appName)
+    image: 172.17.54.12:1180/tekton/kaniko:v20250814
+    script: |
+      #!/bin/sh
+      set -xe
+      appImageName="172.17.54.12:1180/custom-image/$(params.appName):$(params.buildNum)"
+      echo "${appImageName}">./appImageName.txt
+      /kaniko/executor \
+      --dockerfile=/workspace/$(params.appName)/$(params.dockerFileName) \
+      --context=/workspace/$(params.appName)/custom-task-service \
+      --destination=172.17.54.12:1180/custom-image/$(params.appName):$(params.buildNum) \
+      --cache=false \
+      --cache-copy-layers=true \
+      --oci-layout-path=/workspace/$(params.appName)/image-digest
+    securityContext:
+      runAsUser: 0
+  - name: write-digest
+    workingDir: /workspace/$(params.appName)
+    image: 172.17.54.12:1180/tekton/imagedigestexporter:v20250814
+    script: |
+      #!/bin/sh
+      set -xe
+      appImageName=`cat appImageName.txt`
+      /ko-app/imagedigestexporter \
+      -images='[{"name":"$appImageName","type":"image","url":"$appImageName","digest":"","OutputImageDir":"/workspace/$(params.appName)/image-digest"}]' \
+      -terminationMessagePath=/workspace/$(params.appName)/image-digested
+  - name: digest-to-results
+    workingDir: /workspace/$(params.appName)
+    image: 172.17.54.12:1180/tekton/stedolan/jq:latest
+    script: |
+      cat ./image-digested
+      cat ./image-digested | jq -j '.[0].value' | tee digest.txt
+      digest=`cat digest.txt`
+      echo "当前镜像digest:${digest}"
+  - name: update-artifacts-info
+    image: 172.17.54.12:1180/tekton/update-stars-artifacts-info:20231128
+    workingDir: /workspace/$(params.appName)
+    script: |
+      #!/bin/sh
+      set -e
+      appImageName=`cat appImageName.txt`
+      python3 /tmp/updateStarsArtifactsInfo.py "$(params.runId)" "$(params.taskId)" "$(params.buildNum)"  "$(params.updateArtifactsUrl)" "${appImageName}" ""
+  - name: upload-trace-server
+    image: 172.17.54.12:1180/tekton/python:383-trace
+    workingDir: /workspace/$(params.appName)
+    script: |
+      #!/bin/sh
+      set -xe
+      #digest=`cat digest.txt`
+      digest="null"
+      appImageName=`cat appImageName.txt`
+      commitId=`cat ../commitId.txt`
+      branchName=$(params.branch)
+      tagName=$(params.branch)
+      triggerName="CICD"
+      appName=$(params.appName)
+      generateNum=$(params.buildNum)
+      scmUrl=$(params.scmUrl)
+      cloudName="null"
+      productNum=$(params.productNum)
+      python3 /workspace/script/tekton/custom-script/common/reportToTraceForImages.py --imageName $appImageName --digest $digest --branchName $branchName --tagName $tagName --commitId $commitId --triggerName $triggerName --appName $appName --generateNum $generateNum --scmUrl $scmUrl --productNum $productNum

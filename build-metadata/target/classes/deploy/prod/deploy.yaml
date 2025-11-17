@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: build-metadata
+  namespace: cicd
+  name: build-metadata
+spec:
+  strategy:
+    rollingUpdate:
+      maxSurge: 3
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: build-metadata
+  minReadySeconds: 15
+  template:
+    spec:
+      terminationGracePeriodSeconds: 15
+      nodeSelector:
+        deploy: microservice
+      containers:
+        - livenessProbe:
+            initialDelaySeconds: 15
+            httpGet:
+              path: build-metadata/actuator/info
+              scheme: HTTP
+              port: 8991
+            successThreshold: 1
+            timeoutSeconds: 15
+            failureThreshold: 5
+          name: build-metadata
+          image: __IMAGE__
+          env:
+            - name: SERVER_ADDR
+              value: 172.17.201.20:30048
+            - name: NAMESPACE
+              value: 21d6d665-65eb-40c6-918b-ec3b3d871bda
+          imagePullPolicy: Always
+          readinessProbe:
+            initialDelaySeconds: 15
+            httpGet:
+              path: build-metadata/actuator/info
+              scheme: HTTP
+              port: 8991
+            successThreshold: 1
+            timeoutSeconds: 5
+            failureThreshold: 5
+          ports:
+            - containerPort: 8991
+              name: http
+    metadata:
+      labels:
+        app: build-metadata
+  replicas: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: build-metadata
+  namespace: cicd
+  name: build-metadata-svc
+spec:
+  type: NodePort
+  ports:
+    - nodePort: 32091
+      targetPort: 8991
+      port: 8991
+      name: http
+  selector:
+    app: build-metadata

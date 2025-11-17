@@ -1,0 +1,5 @@
+ spring:
+   application:
+     name: custom-task-service
+   profiles:
+     active: prod

@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: build-metadata
+  #  profiles:
+  #    active: local
+  cloud:
+    nacos:
+      discovery:
+        serverAddr: ${server_addr:172.17.52.97:30048}
+        namespace: ${namespace:gw-dev}
+        service: build-metadata
+      config:
+        serverAddr: ${server_addr:172.17.52.97:30048}
+        file-extension: yaml
+        namespace: ${namespace:gw-dev}
+
+

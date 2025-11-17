@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: metadata
+  #  profiles:
+  #    active: local
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      loadbalancer:
+        nacos:
+          enabled: true
+        ribbon:
+          enabled: false
+    nacos:
+      discovery:
+        server-addr: ${server_addr:172.17.52.97:30048}
+        namespace: ${namespace:gw-dev}
+        service: metadata
+      config:
+        server-addr: ${server_addr:172.17.52.97:30048}
+        file-extension: yaml
+        namespace: ${namespace:gw-dev}
+
+

@@ -1,0 +1,20 @@
+apiVersion: tekton.dev/v1beta1
+kind: TaskRun
+metadata:
+  generateName: fi-calx-
+spec:
+  resources:
+    inputs:
+    - name: repo
+      resourceSpec:
+        params:
+        - name: revision
+          value: develop
+        - name: url
+          value: http://gitlab.kingdee.com/fi/calx.git
+        - name: sslVerify
+          value: 'false'
+        type: git
+  taskRef:
+    name: fi-calx
+

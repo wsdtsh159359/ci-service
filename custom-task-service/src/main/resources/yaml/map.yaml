@@ -1,0 +1,973 @@
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  finalizers: [
+    ]
+  managedFields: [
+    ]
+  name: biz-bos-ext-build-pipeline
+  namespace: tekton-pipelines
+  ownerReferences: [
+    ]
+spec:
+  description: 星瀚特殊应用biz-bos-ext合并构建流水线模版，负责人高伟，工号47205
+  finally:
+  - conditions: [
+      ]
+    name: package
+    params:
+    - name: runId
+      value:
+        stringVal: $(params.runId)
+        type: string
+    - name: taskId
+      value:
+        stringVal: $(params.taskId)
+        type: string
+    - name: invokeType
+      value:
+        stringVal: $(params.invokeType)
+        type: string
+    - name: artifactoryUrl
+      value:
+        stringVal: $(params.artifactoryUrl)
+        type: string
+    - name: currentDayLogUrl
+      value:
+        stringVal: $(params.currentDayLogUrl)
+        type: string
+    - name: phone
+      value:
+        stringVal: $(params.phone)
+        type: string
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: aggregateTasksStatus
+      value:
+        stringVal: $(tasks.status)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter: [
+      ]
+    taskRef:
+      name: biz-bos-ext-package-and-upload-artifactory
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  params:
+  - description: ''
+    name: runId
+  - description: ''
+    name: taskId
+  - description: ''
+    name: invokeType
+    type: string
+  - description: ''
+    name: artifactoryUrl
+    type: string
+  - description: ''
+    name: currentDayLogUrl
+    type: string
+  - description: ''
+    name: phone
+    type: string
+  - description: ''
+    name: triggerName
+    type: string
+  - description: ''
+    name: buildImageVersion
+    type: string
+  - description: ''
+    name: cloudName
+    type: string
+  - description: ''
+    name: branch
+    type: string
+  - description: ''
+    name: buildNum
+    type: string
+  - description: ''
+    name: scriptUrl
+    type: string
+  - description: ''
+    name: scriptBranch
+    type: string
+  - description: ''
+    name: app-ai
+    type: string
+  - description: ''
+    name: scmUrl-ai
+    type: string
+  - description: ''
+    name: app-bd
+    type: string
+  - description: ''
+    name: scmUrl-bd
+    type: string
+  - description: ''
+    name: app-bsc
+    type: string
+  - description: ''
+    name: scmUrl-bsc
+    type: string
+  - description: ''
+    name: app-data
+    type: string
+  - description: ''
+    name: scmUrl-data
+    type: string
+  - description: ''
+    name: app-drp
+    type: string
+  - description: ''
+    name: scmUrl-drp
+    type: string
+  - description: ''
+    name: app-fi
+    type: string
+  - description: ''
+    name: scmUrl-fi
+    type: string
+  - description: ''
+    name: app-hr
+    type: string
+  - description: ''
+    name: scmUrl-hr
+    type: string
+  - description: ''
+    name: app-imc
+    type: string
+  - description: ''
+    name: scmUrl-imc
+    type: string
+  - description: ''
+    name: app-isc
+    type: string
+  - description: ''
+    name: scmUrl-isc
+    type: string
+  - description: ''
+    name: app-macc
+    type: string
+  - description: ''
+    name: scmUrl-macc
+    type: string
+  - description: ''
+    name: app-mmc
+    type: string
+  - description: ''
+    name: scmUrl-mmc
+    type: string
+  - description: ''
+    name: app-occ
+    type: string
+  - description: ''
+    name: scmUrl-occ
+    type: string
+  - description: ''
+    name: app-scm
+    type: string
+  - description: ''
+    name: scmUrl-scm
+    type: string
+  - description: ''
+    name: app-scmc
+    type: string
+  - description: ''
+    name: scmUrl-scmc
+    type: string
+  - description: ''
+    name: app-ssc
+    type: string
+  - description: ''
+    name: scmUrl-ssc
+    type: string
+  - description: ''
+    name: app-taxc
+    type: string
+  - description: ''
+    name: scmUrl-taxc
+    type: string
+  - description: ''
+    name: app-tmc
+    type: string
+  - description: ''
+    name: scmUrl-tmc
+    type: string
+  resources: [
+    ]
+  results: [
+    ]
+  tasks:
+  - conditions: [
+      ]
+    name: fetch-script
+    params:
+    - name: runId
+      value:
+        stringVal: $(params.runId)
+    - name: taskId
+      value:
+        stringVal: $(params.taskId)
+        type: String
+    - name: invokeType
+      value:
+        stringVal: $(params.invokeType)
+        type: String
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: String
+    - name: scriptUrl
+      value:
+        stringVal: $(params.scriptUrl)
+        type: String
+    - name: scriptBranch
+      value:
+        stringVal: $(params.scriptBranch)
+        type: String
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: String
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: String
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: String
+    retries: 1
+    runAfter: [
+      ]
+    taskRef:
+      name: ext-pull-script
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: ai-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: bd-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: bsc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: data-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: drp-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: fi-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: hr-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: imc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: isc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: macc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: mmc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: occ-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: scm-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: scmc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: ssc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: taxc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  - conditions: [
+      ]
+    name: tmc-build
+    params:
+    - name: triggerName
+      value:
+        stringVal: $(params.triggerName)
+        type: string
+    - name: buildImageVersion
+      value:
+        stringVal: $(params.buildImageVersion)
+        type: string
+    - name: cloudName
+      value:
+        stringVal: $(params.cloudName)
+        type: string
+    - name: appName
+      value:
+        stringVal: $(params.appName)
+        type: string
+    - name: branch
+      value:
+        stringVal: $(params.branch)
+        type: string
+    - name: scmUrl
+      value:
+        stringVal: $(params.scmUrl)
+        type: string
+    - name: buildNum
+      value:
+        stringVal: $(params.buildNum)
+        type: string
+    runAfter:
+    - fetch-script
+    taskRef:
+      name: constallation-biz-bos-ext-build
+    when: [
+      ]
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  workspaces:
+  - description: 共享卷
+    name: shared-workspace
+  - description: docker配置
+    name: dockerconfig
+  - description: k8s配置
+    name: kubeconfig

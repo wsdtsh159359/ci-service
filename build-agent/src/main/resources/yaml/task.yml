@@ -1,0 +1,52 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  finalizers: [
+    ]
+  managedFields: [
+    ]
+  name: fi-calx
+  ownerReferences: [
+    ]
+spec:
+  params:
+  - default:
+      stringVal: /workspace/repo
+      type: string
+    name: pathToContext
+  resources:
+    inputs:
+    - name: repo
+      type: git
+    outputs: [
+      ]
+  results: [
+    ]
+  sidecars: [
+    ]
+  steps:
+  - args: [
+      ]
+    command: [
+      ]
+    env: [
+      ]
+    envFrom: [
+      ]
+    image: 172.17.54.12:1180/kingdee/build:4.0.012-jfrog
+    name: app-build
+    ports: [
+      ]
+    script: |-
+      #!/usr/bin/env bash
+              set -xe
+              echo "开始编译"
+    volumeDevices: [
+      ]
+    volumeMounts: [
+      ]
+    workingDir: $(params.pathToContext)
+  volumes: [
+    ]
+  workspaces: [
+    ]

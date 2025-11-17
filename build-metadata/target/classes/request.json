@@ -1,0 +1,15 @@
+{
+  "metaQacList" : [
+    {
+      "artMetaId" : "xc-crm.feat-2310A.202311011400306" ,
+      "type" : "image" ,
+      "artMetaList" : [
+        {
+          "metaKey" : "CP-XC-003" ,
+          "metaValue" : "pass" ,
+          "metaDesc" : "制品质量门禁通过"
+        }
+      ]
+    }
+  ]
+}

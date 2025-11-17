@@ -1,0 +1,2174 @@
+{
+  "apiVersion": "tekton.dev/v1beta1",
+  "kind": "Pipeline",
+  "metadata": {
+    "finalizers": [],
+    "managedFields": [],
+    "name": "biz-bos-ext-build-pipeline",
+    "namespace": "tekton-pipelines",
+    "ownerReferences": [],
+    "additionalProperties": {}
+  },
+  "spec": {
+    "description": "星瀚特殊应用biz-bos-ext合并构建流水线模版，负责人高伟，工号47205",
+    "_finally": [
+      {
+        "conditions": [],
+        "name": "package",
+        "params": [
+          {
+            "name": "runId",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.runId)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "taskId",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.taskId)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "invokeType",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.invokeType)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "artifactoryUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.artifactoryUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "currentDayLogUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.currentDayLogUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "phone",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.phone)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "aggregateTasksStatus",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(tasks.status)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "biz-bos-ext-package-and-upload-artifactory",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      }
+    ],
+    "params": [
+      {
+        "description": "",
+        "name": "runId",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "taskId",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "invokeType",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "artifactoryUrl",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "currentDayLogUrl",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "phone",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "triggerName",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "buildImageVersion",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "cloudName",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "branch",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "buildNum",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scriptUrl",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scriptBranch",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-ai",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-ai",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-bd",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-bd",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-bsc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-bsc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-data",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-data",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-drp",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-drp",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-fi",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-fi",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-hr",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-hr",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-imc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-imc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-isc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-isc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-macc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-macc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-mmc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-mmc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-occ",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-occ",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-scm",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-scm",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-scmc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-scmc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-ssc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-ssc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-taxc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-taxc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "app-tmc",
+        "type": "string",
+        "additionalProperties": {}
+      },
+      {
+        "description": "",
+        "name": "scmUrl-tmc",
+        "type": "string",
+        "additionalProperties": {}
+      }
+    ],
+    "resources": [],
+    "results": [],
+    "tasks": [
+      {
+        "conditions": [],
+        "name": "fetch-script",
+        "params": [
+          {
+            "name": "runId",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.runId)",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "taskId",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.taskId)",
+              "type": "String",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "invokeType",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.invokeType)",
+              "type": "String",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "String",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scriptUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scriptUrl)",
+              "type": "String",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scriptBranch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scriptBranch)",
+              "type": "String",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "String",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "String",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "String",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "retries": 1,
+        "runAfter": [],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "ext-pull-script",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "ai-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "bd-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "bsc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "data-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "drp-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "fi-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "hr-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "imc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "isc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "macc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "mmc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "occ-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "scm-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "scmc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "ssc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "taxc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      },
+      {
+        "conditions": [],
+        "name": "tmc-build",
+        "params": [
+          {
+            "name": "triggerName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.triggerName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildImageVersion",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildImageVersion)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "cloudName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.cloudName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "appName",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.appName)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "branch",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.branch)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "scmUrl",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.scmUrl)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          },
+          {
+            "name": "buildNum",
+            "value": {
+              "arrayVal": [],
+              "stringVal": "$(params.buildNum)",
+              "type": "string",
+              "additionalProperties": {}
+            },
+            "additionalProperties": {}
+          }
+        ],
+        "runAfter": [
+          "fetch-script"
+        ],
+        "taskRef": {
+          "apiVersion": "tekton.dev/v1beta1",
+          "kind": "Pipeline",
+          "name": "constallation-biz-bos-ext-build",
+          "additionalProperties": {}
+        },
+        "when": [],
+        "workspaces": [
+          {
+            "name": "source",
+            "workspace": "shared-workspace",
+            "additionalProperties": {}
+          }
+        ],
+        "additionalProperties": {}
+      }
+    ],
+    "workspaces": [
+      {
+        "description": "共享卷",
+        "name": "shared-workspace",
+        "additionalProperties": {}
+      },
+      {
+        "description": "docker配置",
+        "name": "dockerconfig",
+        "additionalProperties": {}
+      },
+      {
+        "description": "k8s配置",
+        "name": "kubeconfig",
+        "additionalProperties": {}
+      }
+    ],
+    "additionalProperties": {}
+  },
+  "additionalProperties": {}
+}

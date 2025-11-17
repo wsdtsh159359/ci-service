@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: custom-task-service
+#  profiles:
+#    active: dev
+  cloud:
+    nacos:
+      discovery:
+        serverAddr: ${server_addr:172.17.52.97:30048}
+        namespace: ${namespace:test}
+        service: custom-task-service
+      config:
+        serverAddr: ${server_addr:172.17.52.97:30048}
+        #enabled: false
+        file-extension: yaml
+        namespace: ${namespace:test}
+
+

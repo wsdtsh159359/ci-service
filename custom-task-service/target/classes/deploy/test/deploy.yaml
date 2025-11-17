@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: custom-task-service
+  namespace: cicd-test
+  name: custom-task-service
+spec:
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: custom-task-service
+  minReadySeconds: 15
+  template:
+    spec:
+      terminationGracePeriodSeconds: 15
+      nodeSelector:
+        use: build
+      containers:
+        - livenessProbe:
+            initialDelaySeconds: 15
+            httpGet:
+              path: custom-task-service/actuator/info
+              scheme: HTTP
+              port: 8998
+            successThreshold: 1
+            timeoutSeconds: 15
+            failureThreshold: 5
+          name: custom-task-service
+          image: __IMAGE__
+          env:
+            - name: SERVER_ADDR
+              value: 172.17.52.97:30048
+            - name: NAMESPACE
+              value: 8ae8ae5f-cf21-43d0-bf1e-4f23144aa690
+          imagePullPolicy: Always
+          readinessProbe:
+            initialDelaySeconds: 15
+            httpGet:
+              path: custom-task-service/actuator/info
+              scheme: HTTP
+              port: 8998
+            successThreshold: 1
+            timeoutSeconds: 5
+            failureThreshold: 5
+          ports:
+            - containerPort: 8998
+              name: http
+    metadata:
+      labels:
+        app: custom-task-service
+  replicas: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: custom-task-service
+  namespace: cicd-test
+  name: custom-task-service-svc
+spec:
+  type: NodePort
+  ports:
+    - nodePort: 32198
+      targetPort: 8998
+      port: 8998
+      name: http
+  selector:
+    app: custom-task-service

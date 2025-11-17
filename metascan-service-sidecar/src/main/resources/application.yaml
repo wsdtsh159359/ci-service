@@ -1,0 +1,31 @@
+server:
+  port: 8994
+  servlet:
+    context-path: /metadata
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+      base-path: /
+  server:
+    servlet:
+      context-path: ${server.servlet.context-path}
+    port: ${server.port}
+  endpoint:
+    health:
+      show-details: always
+
+info: {status: ok}
+
+
+
+
+
+#  配置元数据扫描边车代理
+sidecar:
+  ip: 172.19.109.71
+  port: 8089
+  health-check-url: http://172.19.109.71:8089/metadata/health

@@ -1,0 +1,133 @@
+server:
+  port: 8998
+  servlet:
+    context-path: /custom-task-service
+
+spring:
+  application:
+    name: custom-task-service
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+  data:
+    mongodb:
+      host: 172.18.20.244    #连接服务器地址（默认本地127.0.0.1）
+      port: 32335           #端口号  （默认27017）
+      database: cicd-micro  #指定连接的数据库
+      username: cicd                   #用户名
+      password: CICD$2018                #密码
+      authentication-database: admin   #验证数据库（用户对应的认证数据库admin）
+## swagger配置
+swagger:
+  title:  通用脚本服务 #必填
+  description: 通用脚本服务API接口文档 #必填
+  version: 2.0 #必填
+  base-path: /** #必填
+  contact:
+    name:
+    email:
+  license: Apache License, Version 2.0
+  license-url: https://www.apache.org/licenses/LICENSE-2.0.html
+  base-package: com.kingdee.custom.task.controller
+  exclude-path: /error
+  #freemark模板目录位置
+  enabled: on
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+      base-path: /actuator
+  server:
+    servlet:
+      context-path: ${server.servlet.context-path}
+    port: ${server.port}
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    export:
+      prometheus:
+        enabled: true
+
+
+info: {status: ok}
+
+
+#showSql
+logging:
+  level:
+    com:
+      example:
+        mapper : debug
+ribbon:
+  ConnectTimeout: 30000
+  # 请求处理的超时时间
+  ReadTimeout: 30000
+
+
+# pipeline日志url
+pipeline:
+  callbackUrl: http://172.17.201.20:30025
+  # 提示语接口请求API地址
+  prompt: https://feature.kingdee.com:1026/patchdevops/kapi/v2/poa/prompt/getResource
+  log-service:
+    #ri: wss://cicdlog.kingdee.com:30028/log-service/api/v1/logStreamIn
+    # uri: wss://cicdlog-test.kingdee.com:30026/log-service/api/v1/logStreamIn
+    uri: http://172.18.2.177:5678/log-service-test/api/v1/logStreamIn
+
+build:
+  testFilePath: /tmp/log.txt
+  bos:
+    currentVersion: 6.0.10
+  # 是否测试环境
+  isTestEnv: false
+  pipelineRunTimeOut: 2
+  script:
+    url: http://gitlab.kingdee.com/cicd/tekton.git
+    branch: release-gw
+
+tekton:
+  updateProcessUrl: "http://172.18.20.244:30040/custom-task-service/custom/record/update/ProcessInfo/"
+  updateResultUrl: "http://172.18.20.244:30040/custom-task-service/custom/record/update/result/"
+  updateBuildResultUrl: "http://172.18.20.244:30040/custom-task-service/custom/record/update/result/"
+  updateArtifactsUrl: "http://172.18.20.244:30040/custom-task-service/custom/record/update/artifacts/"
+  codeSourceUrlPre: "http://172.18.20.244:31098/artifactory/custom-resource-repo/"
+  yamlFile:
+    path: D:\tekton
+  debug: true
+# K8S集群连接配置
+k8s:
+  connect:
+    config:
+      # 苍穹/星瀚集群
+      master-context:
+        masterUrl: "https://172.18.20.244:6443"
+        token: "eyJhbGciOiJSUzI1NiIsImtpZCI6Ik9fb2prRFByS0dKYmVmMkpXSlpXTG9kWWdVenUxTnFQb0hTaFhpdXBaY2cifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJidWlsZC1zZXJ2aWNlLWFkbWluLXRva2VuIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6ImJ1aWxkLXNlcnZpY2UtYWRtaW4iLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJkZjliMzI5Yy1jOWYwLTQ1NmYtYmU5Yy0xZWRmMTUyNTFjYjQiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06YnVpbGQtc2VydmljZS1hZG1pbiJ9.evzacq0G0Ye8TEjwC8iC1XGRAeDF8w2-Auz3H_w9qankSqI1jUO4nluobJ1RolpOrPf9mbpGJigZcT0XqeGEe1rTRNMsKi4Zm0tcYX0UIsC58JvqagPsUI88nMvRBfoMfMglLztwRt-JKfXBrTMO-w78Xy2g4AHWNPSjt9xxYGnVnNy-FuK1PG-jF54tJDeAVwllonWigRCy4MxpD4QtYxXeChUXDIeJWs7O0yfJeqM6r6hiqCwaQbxidgysEhS3ldTw2cfE4xTwun2BydJdpgyN-pk2ouGZXdviFbO2LFeJt4dm8-W0gqXdRoXWcL7zkSV8EUI3el5nlSCJYT7S3A"
+      test-context:
+        masterUrl: "https://172.18.20.244:6443"
+        token: "eyJhbGciOiJSUzI1NiIsImtpZCI6Ik9fb2prRFByS0dKYmVmMkpXSlpXTG9kWWdVenUxTnFQb0hTaFhpdXBaY2cifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJidWlsZC1zZXJ2aWNlLWFkbWluLXRva2VuIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6ImJ1aWxkLXNlcnZpY2UtYWRtaW4iLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJkZjliMzI5Yy1jOWYwLTQ1NmYtYmU5Yy0xZWRmMTUyNTFjYjQiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06YnVpbGQtc2VydmljZS1hZG1pbiJ9.evzacq0G0Ye8TEjwC8iC1XGRAeDF8w2-Auz3H_w9qankSqI1jUO4nluobJ1RolpOrPf9mbpGJigZcT0XqeGEe1rTRNMsKi4Zm0tcYX0UIsC58JvqagPsUI88nMvRBfoMfMglLztwRt-JKfXBrTMO-w78Xy2g4AHWNPSjt9xxYGnVnNy-FuK1PG-jF54tJDeAVwllonWigRCy4MxpD4QtYxXeChUXDIeJWs7O0yfJeqM6r6hiqCwaQbxidgysEhS3ldTw2cfE4xTwun2BydJdpgyN-pk2ouGZXdviFbO2LFeJt4dm8-W0gqXdRoXWcL7zkSV8EUI3el5nlSCJYT7S3A"
+      # 是否开启测试
+    open-test: false
+    contexts: master-context,test-context
+devops:
+  callback:
+    apiUrl: https://feature.kingdee.com:1026/devcicd/kapi/app/pipe/callbackTask
+cosmic:
+  serverUrl: https://feature.kingdee.com:1026/devcicd/kapi/app
+  appTokenUrl: https://feature.kingdee.com:1026/devcicd/api/getAppToken.do
+  accessTokenUrl: https://feature.kingdee.com:1026/devcicd/api/login.do
+  appId: pipeline
+  appSecuret: eEpc2+xV7Qljg/Vaho/93Q==
+  appKey: eEpc2+xV7Qljg/Vaho/93Q==
+  accountId: 202006031406211933
+  tenantId: tenant_devcicd_test
+  user: 17299999999

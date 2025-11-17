@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: build-kubefed-agent
+  cloud:
+    nacos:
+        discovery:
+          server-addr: ${server_addr:172.17.52.97:30048}
+          namespace: ${namespace:592687c1-7653-4790-907a-0098065d4800}
+          service: build-kubefed-agent
+        config:
+          server-addr: ${server_addr:172.17.52.97:30048}
+          file-extension: yaml
+          namespace: ${namespace:592687c1-7653-4790-907a-0098065d4800}
+
+

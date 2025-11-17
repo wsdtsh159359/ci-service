@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: build-agent
+  #  profiles:
+  #    active: local
+  cloud:
+    nacos:
+      discovery:
+        serverAddr: ${server_addr:172.17.52.97:30048}
+        namespace: ${namespace:gw-dev}
+        service: build-agent
+      config:
+        serverAddr: ${server_addr:172.17.52.97:30048}
+        file-extension: yaml
+        namespace: ${namespace:gw-dev}
+
+

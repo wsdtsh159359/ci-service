@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: sonar-scanner-agent
+  namespace: cicd
+  name: sonar-scanner-agent
+spec:
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: sonar-scanner-agent
+  minReadySeconds: 15
+  template:
+    spec:
+      terminationGracePeriodSeconds: 15
+      nodeSelector:
+        use: build
+      containers:
+        - livenessProbe:
+            initialDelaySeconds: 15
+            httpGet:
+              path: sonar-scanner-agent/info
+              scheme: HTTP
+              port: 8995
+            successThreshold: 1
+            timeoutSeconds: 15
+            failureThreshold: 5
+          name: sonar-scanner-agent
+          image: __IMAGE__
+          env:
+            - name: SERVER_ADDR
+              value: 172.17.201.20:30048
+            - name: NAMESPACE
+              value: 21d6d665-65eb-40c6-918b-ec3b3d871bda
+          imagePullPolicy: Always
+          readinessProbe:
+            initialDelaySeconds: 15
+            httpGet:
+              path: sonar-scanner-agent/info
+              scheme: HTTP
+              port: 8995
+            successThreshold: 1
+            timeoutSeconds: 5
+            failureThreshold: 5
+          ports:
+            - containerPort: 8995
+              name: http
+    metadata:
+      labels:
+        app: sonar-scanner-agent
+  replicas: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: sonar-scanner-agent
+  namespace: cicd
+  name: sonar-scanner-agent-svc
+spec:
+  type: NodePort
+  ports:
+    - nodePort: 32072
+      targetPort: 8995
+      port: 8995
+      name: http
+  selector:
+    app: sonar-scanner-agent

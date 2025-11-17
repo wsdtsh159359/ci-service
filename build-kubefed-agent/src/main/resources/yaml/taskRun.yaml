@@ -1,0 +1,21 @@
+apiVersion: types.kubefed.io/v1beta1
+kind: FederatedTaskRun
+metadata:
+  name: git-clone-test1
+  namespace: testing-fed
+spec:
+  placement:
+    clusters:
+      - name: master-context
+  template:
+    spec:
+      workspaces:
+        - name: output
+          emptyDir: {}
+      taskRef:
+        name: git-clone
+      params:
+        - name: url
+          value: http://gitlab.kingdee.com/devops/trace.git
+        - name: revision
+          value: master

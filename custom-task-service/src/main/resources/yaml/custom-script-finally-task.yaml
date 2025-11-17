@@ -1,0 +1,34 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: custom-script-finally-task
+  namespace: custom-script-pipelines
+spec:
+  description: >-
+    这个Task用于pipeline回调！
+  params:
+    - name: runId
+      description: "devops流水线运行ID"
+    - name: taskId
+      description: "devops流水线任务ID"
+    - name: aggregateTasksStatus
+      description: "流水线状态"
+    - name: updateResultUrl
+      default: "Null"
+  steps:
+  - name: send-msg
+    image: 172.17.54.12:1180/open-source/ubuntu:20230713
+    script: |
+      #!/bin/bash
+      set -xe
+      if [ $(params.aggregateTasksStatus) == "Failed" ]
+      then
+          state="4"
+      elif [ $(params.aggregateTasksStatus) == "Succeeded" ]
+      then
+          state="3"
+      else
+          state="5"
+      fi
+      echo "updateResultUrl:"$(params.updateResultUrl)
+      curl -X POST "$(params.updateResultUrl)$(params.runId)/$(params.taskId)/$state" -H "accept: */*" -H "Content-Type: application/json"

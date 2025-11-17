@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: metadata
+  namespace: cicd
+  name: metadata
+spec:
+  strategy:
+    rollingUpdate:
+      maxSurge: 3
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: metadata
+  minReadySeconds: 15
+  template:
+    spec:
+      terminationGracePeriodSeconds: 15
+      nodeSelector:
+        use: build
+      containers:
+        - livenessProbe:
+            initialDelaySeconds: 15
+            httpGet:
+              path: metadata/info
+              scheme: HTTP
+              port: 8994
+            successThreshold: 1
+            timeoutSeconds: 15
+            failureThreshold: 5
+          name: metadata
+          image: __IMAGE__
+          env:
+            - name: SERVER_ADDR
+              value: 172.17.201.20:30048
+            - name: NAMESPACE
+              value: 21d6d665-65eb-40c6-918b-ec3b3d871bda
+          imagePullPolicy: Always
+          readinessProbe:
+            initialDelaySeconds: 15
+            httpGet:
+              path: metadata/info
+              scheme: HTTP
+              port: 8994
+            successThreshold: 1
+            timeoutSeconds: 5
+            failureThreshold: 5
+          ports:
+            - containerPort: 8994
+              name: http
+    metadata:
+      labels:
+        app: metadata
+  replicas: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: metadata
+  namespace: cicd
+  name: metadata-svc
+spec:
+  type: NodePort
+  ports:
+    - nodePort: 32094
+      targetPort: 8994
+      port: 8994
+      name: http
+  selector:
+    app: metadata
